@@ -111,7 +111,7 @@ html.ready .loader{opacity:0;pointer-events:none}
 
 <script>
 {
-const IMG={"cdo": "img/cdo.jpg", "ceo": "img/ceo.jpg", "cfo": "img/cfo.jpg", "chro": "img/chro.jpg", "city": "img/city.jpg", "coo": "img/coo.jpg", "corridor-glass": "img/corridor-glass.jpg", "corridor": "img/corridor.jpg", "dock-doors": "img/dock-doors.jpg", "dock": "img/dock.jpg", "glass-room": "img/glass-room.jpg", "hero": "img/hero.jpg", "lobby": "img/lobby.jpg", "meeting": "img/meeting.jpg", "night": "img/night.jpg"};
+const IMG={"cdo": "img/cdo.jpg", "ceo": "img/ceo.jpg", "cfo": "img/cfo.jpg", "chro": "img/chro.jpg", "city": "img/city.jpg", "coo": "img/coo.jpg", "corridor-glass": "img/corridor-glass.jpg", "corridor": "img/corridor.jpg", "dock-doors": "img/dock-doors.jpg", "dock": "img/dock.jpg", "glass-room": "img/glass-room.jpg", "hero": "img/hero.jpg", "lobby": "img/lobby.jpg", "meeting": "img/meeting.jpg", "night": "img/night.jpg"};const IMGM={"cdo": "img/m/cdo.jpg", "ceo": "img/m/ceo.jpg", "cfo": "img/m/cfo.jpg", "chro": "img/m/chro.jpg", "city": "img/m/city.jpg", "coo": "img/m/coo.jpg", "corridor-glass": "img/m/corridor-glass.jpg", "corridor": "img/m/corridor.jpg", "dock-doors": "img/m/dock-doors.jpg", "dock": "img/m/dock.jpg", "glass-room": "img/m/glass-room.jpg", "hero": "img/m/hero.jpg", "lobby": "img/m/lobby.jpg", "meeting": "img/m/meeting.jpg", "night": "img/m/night.jpg"};
 // [image, focal x%, focal y%, object-position]
 const SCENES=[['hero',55,55,'50% 50%'],['dock',35,60,'50% 55%'],['corridor-glass',72,45,'50% 50%'],['lobby',55,55,'50% 50%'],['glass-room',62,55,'50% 55%'],['meeting',50,55,'50% 50%'],['dock-doors',45,62,'50% 60%'],['corridor',50,45,'50% 45%'],['ceo',45,55,'50% 55%'],['coo',50,50,'50% 50%'],['cdo',62,45,'50% 50%'],['cfo',48,52,'50% 55%'],['chro',55,40,'50% 35%'],['city',38,40,'50% 45%'],['night',58,40,'50% 32%']];
 const M=['[Nama Anggota 1]','[Nama Anggota 2]','[Nama Anggota 3]','[Nama Anggota 4]','[Nama Anggota 5]'];
@@ -136,18 +136,19 @@ const CARDS=[
 ];
 const N=SCENES.length;
 const stage=document.getElementById('stage');
-stage.innerHTML=SCENES.map(([k,fx,fy,pos],i)=>`<div class="sc" style="z-index:${i};transform-origin:${fx}% ${fy}%"><img src="${IMG[k]}" alt="" style="object-position:${pos}" ${i<3?'':'loading="lazy"'} decoding="async"></div>`).join('');
-const layers=[...stage.children];
+stage.innerHTML=SCENES.map(([k,fx,fy,pos],i)=>`<div class="sc" style="z-index:${i};transform-origin:${fx}% ${fy}%"><img alt="" style="object-position:${pos}" decoding="async"></div>`).join('');
+const layers=[...stage.children];const ok=new Array(N).fill(false);
 const box=document.getElementById('cards');
 box.innerHTML=CARDS.map((c,i)=>c?`<section class="card ${c.cls||''}" data-i="${i}" aria-hidden="true">${c.h}</section>`:'').join('');
-document.getElementById('track').style.height=(N*100)+'vh';
+let H=innerHeight,W=innerWidth;const trk=document.getElementById('track');const setH=()=>{H=innerHeight;trk.style.height=(N*H)+'px'};setH();
 const cards=[...box.children],hero=document.getElementById('hero'),bar=document.getElementById('bar'),navb=[...document.querySelectorAll('nav button')];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const qs=new URLSearchParams(location.search);const forced=qs.has('stop')?+qs.get('stop'):null;
 let target=forced??0,shown=target;
-const sync=()=>{if(forced==null)target=Math.min(N-1,Math.max(0,scrollY/innerHeight))};
+const sync=()=>{if(forced==null)target=Math.min(N-1,Math.max(0,scrollY/H))};
+addEventListener('resize',()=>{if(innerWidth!==W||Math.abs(innerHeight-H)>160){W=innerWidth;const k=target;setH();scrollTo(0,k*H)}});
 addEventListener('scroll',sync,{passive:true});sync();shown=target;
-const go=i=>{i=Math.max(0,Math.min(N-1,i));scrollTo({top:i*innerHeight,behavior:RM?'auto':'smooth'})};
+const go=i=>{i=Math.max(0,Math.min(N-1,i));scrollTo({top:i*H,behavior:RM?'auto':'smooth'})};
 const cur=()=>Math.round(target);
 document.getElementById('next').onclick=()=>go(cur()+1);
 document.getElementById('prev').onclick=()=>go(cur()-1);
@@ -159,7 +160,7 @@ const tick=()=>{
  const s=shown;
  layers.forEach((L,i)=>{
   const d=s-i;
-  if(d<-1||d>1){if(L.style.visibility!=='hidden')L.style.visibility='hidden';return}
+  if(d<-1||d>1||!ok[i]){if(L.style.visibility!=='hidden')L.style.visibility='hidden';return}
   L.style.visibility='visible';
   let o,sc;
   if(d<0){const t=1+d;o=ease(cl((t-.3)/.7));sc=1.16-.12*ease(t)}
@@ -171,9 +172,13 @@ const tick=()=>{
  bar.style.width=(s/(N-1)*100)+'%';
  const k=Math.round(s);navb.forEach(b=>b.classList.toggle('on',+b.dataset.go===[0,2,7,8,13].filter(v=>v<=k).pop()));
  requestAnimationFrame(tick)};
-const first=layers[0].querySelector('img');
 let started=0;const start=()=>{if(started)return;started=1;document.documentElement.classList.add('ready');requestAnimationFrame(tick)};
-first.complete?start():(first.onload=start,first.onerror=start,setTimeout(start,4000));
+const small=Math.min(screen.width,screen.height)<=820;
+const SRC=k=>(small&&IMGM[k])||IMG[k];
+const lp=document.querySelector('.loader p');let nOk=0;
+const load=i=>new Promise(res=>{const im=layers[i].querySelector('img');const done=()=>{if(ok[i])return;ok[i]=true;nOk++;if(!started&&lp)lp.textContent=`Memuat foto ${nOk} dari ${N}…`;if(nOk>=Math.min(4,N))start();res()};im.onload=()=>{(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(done)};im.onerror=done;im.src=SRC(SCENES[i][0])});
+{const first=Math.max(0,Math.min(N-1,Math.round(target)));const order=[...Array(N).keys()].sort((a,b)=>Math.abs(a-first)-Math.abs(b-first)||a-b);const work=async()=>{while(order.length)await load(order.shift())};work();work();work();}
+setTimeout(start,9000);
 }
 </script>
 
