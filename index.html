@@ -103,7 +103,7 @@ html.ready .loader{opacity:0;pointer-events:none}
 
 <div class="hero" id="hero">
   <h1>CERMAT<em>data &amp; dokumen rantai pasok</em></h1>
-  <div class="meta"><b>PT Cermat Data Nusantara</b><span>Cikarang, Bekasi</span><span>Tugas Kelompok II · Analisis Jabatan</span></div>
+  <div class="meta"><b>PT Cermat Data Nusantara</b><span>Cikarang, Bekasi</span><span>Tugas Kelompok II · Analisis Jabatan</span><span>Kelompok 4 · Kelas PS24D · Dosen: Linda Mora Siregar, M.Psi., Psikolog</span><span>Fakultas Psikologi, Universitas Buana Perjuangan Karawang</span></div>
   <div class="hint">Scroll atau tekan → untuk masuk</div>
 </div>
 
@@ -117,7 +117,7 @@ html.ready .loader{opacity:0;pointer-events:none}
 const IMG={"cdo": "img/cdo.jpg", "ceo": "img/ceo.jpg", "cfo": "img/cfo.jpg", "chro": "img/chro.jpg", "city": "img/city.jpg", "coo": "img/coo.jpg", "corridor": "img/corridor.jpg", "corridor-glass": "img/corridor-glass.jpg", "dock": "img/dock.jpg", "dock-doors": "img/dock-doors.jpg", "glass-room": "img/glass-room.jpg", "hero": "img/hero.jpg", "lobby": "img/lobby.jpg", "meeting": "img/meeting.jpg", "night": "img/night.jpg"};const IMGM={"cdo": "img/m/cdo.jpg", "ceo": "img/m/ceo.jpg", "cfo": "img/m/cfo.jpg", "chro": "img/m/chro.jpg", "city": "img/m/city.jpg", "coo": "img/m/coo.jpg", "corridor": "img/m/corridor.jpg", "corridor-glass": "img/m/corridor-glass.jpg", "dock": "img/m/dock.jpg", "dock-doors": "img/m/dock-doors.jpg", "glass-room": "img/m/glass-room.jpg", "hero": "img/m/hero.jpg", "lobby": "img/m/lobby.jpg", "meeting": "img/m/meeting.jpg", "night": "img/m/night.jpg"};
 // [image, focal x%, focal y%, object-position]
 const SCENES=[['hero',55,55,'50% 50%'],['dock',35,60,'50% 55%'],['corridor-glass',72,45,'50% 50%'],['lobby',55,55,'50% 50%'],['glass-room',62,55,'50% 55%'],['meeting',50,55,'50% 50%'],['dock-doors',45,62,'50% 60%'],['corridor',50,45,'50% 45%'],['ceo',45,55,'50% 55%'],['coo',50,50,'50% 50%'],['cdo',62,45,'50% 50%'],['cfo',48,52,'50% 55%'],['chro',55,40,'50% 35%'],['city',38,40,'50% 45%'],['night',58,40,'50% 32%']];
-const M=['[Nama Anggota 1]','[Nama Anggota 2]','[Nama Anggota 3]','[Nama Anggota 4]','[Nama Anggota 5]'];
+const M=['Panggah Santosa','Risma Maulina Wati','Helen Herlani Sugih','Refina Nurmalia','Ghea Ardy Kusumah'];
 const ul=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
 const room=(k,t,who,jd,js)=>({cls:'wide',h:`<p class="k">${k}</p><h2>${t}</h2><p class="who">${who}</p><div class="cols"><div><h3>Job description</h3>${ul(jd)}</div><div><h3>Job specification</h3>${ul(js)}</div></div>`});
 const CARDS=[
@@ -135,7 +135,7 @@ const CARDS=[
  room('Ruang Keuangan','Chief Financial Officer',M[3],['Menyusun anggaran dan laporan keuangan','Membuat tagihan ke klien dan mengelola kas','Mengurus pajak perusahaan'],['S1 Akuntansi','4 tahun pengalaman di keuangan','Teliti dengan angka dan jujur']),
  room('Ruang SDM &amp; Umum','Chief Human Resources Officer',M[4],['Rekrutmen dan seleksi karyawan','Menyusun analisis jabatan, JD dan JS','Mengatur pelatihan dan fasilitas kantor'],['S1 Psikologi / Manajemen SDM','4 tahun pengalaman di HR','Komunikatif, adil, menjaga rahasia']),
  {cls:'xwide',h:`<p class="k">Identifikasi jabatan</p><h2>Siapa melapor kepada siapa</h2><div class="tbl"><table><thead><tr><th>Jabatan</th><th>Departemen</th><th>Atasan langsung</th><th>Bawahan</th><th>Jumlah</th></tr></thead><tbody>${[['CEO','Direksi','Pemegang saham','COO, CDO, CFO, CHRO','1'],['COO','Operasional','CEO','–','1'],['CDO','Data & Teknologi','CEO','–','1'],['CFO','Keuangan','CEO','–','1'],['CHRO','SDM & Umum','CEO','–','1']].map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')}</tbody></table></div>`},
- {cls:'end',h:`<h2>Terima kasih<em>sesi tanya jawab</em></h2><p>CERMAT · Cek, Rekap, Monitor, Analisis, Tepat</p><p class="credit">Foto: Unsplash</p>`},
+ {cls:'end',h:`<h2>Terima kasih<em>sesi tanya jawab</em></h2><p>CERMAT · Cek, Rekap, Monitor, Analisis, Tepat</p><p>Kelompok 4 · Kelas PS24D · Fakultas Psikologi, Universitas Buana Perjuangan Karawang</p><p class="credit">Foto: Unsplash</p>`},
 ];
 const N=SCENES.length;
 const stage=document.getElementById('stage');
